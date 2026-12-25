@@ -2,6 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.linalg import expm
 from phe import paillier
+from pathlib import Path
 
 # ---- Example 5.2: double integrator, q'' = u, y = q, x = (q, q') ----
 A = np.array([[0.0, 1.0], [0.0, 0.0]])
@@ -63,5 +64,8 @@ plt.axhline(r, color="gray", lw=0.5)
 plt.xlabel("t [s]")
 plt.ylabel("position q")
 plt.legend()
-plt.savefig("results/double_integrator_comparison.png", dpi=150)
+# plt.savefig("/results/double_integrator_comparison.png", dpi=150)
+out_dir = Path(__file__).resolve().parent.parent / "results"
+out_dir.mkdir(exist_ok=True)
+plt.savefig(out_dir / "double_integrator_comparison.png", dpi=150)
 plt.show()

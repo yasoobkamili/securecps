@@ -1,6 +1,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from phe import paillier
+from pathlib import Path
 
 # system: x[k+1] = a*x[k] + b*u[k]
 a = 1.2    # unstable on its own (a > 1)
@@ -38,5 +39,8 @@ plt.plot(encrypted, "x--", label="encrypted")
 plt.xlabel("step k")
 plt.ylabel("x[k]")
 plt.legend()
-plt.savefig("results/scalar_comparison.png", dpi=150)
+# plt.savefig("results/scalar_comparison.png", dpi=150)
+out_dir = Path(__file__).resolve().parent.parent / "results"
+out_dir.mkdir(exist_ok=True)
+plt.savefig(out_dir / "scalar_comparison.png", dpi=150)
 plt.show()
